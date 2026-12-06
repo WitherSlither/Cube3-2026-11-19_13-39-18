@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Blocky
   - Rolly
+  - Trigger
   layers:
   - Default
   - TransparentFX
