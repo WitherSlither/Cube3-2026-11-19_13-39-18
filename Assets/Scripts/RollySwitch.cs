@@ -27,8 +27,10 @@ public class RollySwitch : MonoBehaviour
             if ( Maja != null )
             {
                 found = true;
+                Maja.GetComponent<MiniRollyMove>().currentSphere = true;
             }
         }
+
         
         if (switchInput.IsPressed())
         {
