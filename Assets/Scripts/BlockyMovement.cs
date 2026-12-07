@@ -6,8 +6,11 @@ using UnityEngine.InputSystem;
 public class BlockyMovement : MonoBehaviour
 {
     [SerializeField] float playerSpeed = 5.0f;
-    [SerializeField] bool waited = true;
+    [SerializeField] bool turnWaited = true;
+    [SerializeField] bool moveWaited = true;
     [SerializeField] bool cubesInWorld = false;
+
+    private Vector3 playerInput;
 
     private InputAction moveInput;
     private InputAction turnInput;
@@ -47,21 +50,25 @@ public class BlockyMovement : MonoBehaviour
         {
             if (moveInput.IsPressed())
             {
-                Vector3 v3 = new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
-                movePoint.position += new Vector3(v3.x, 0, v3.z);
-                //blockAni.SetBool("moving", true);
-
+                if (moveWaited == true)
+                {
+                    moveWaited = false;
+                    playerInput = new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
+                    movePoint.position += new Vector3(playerInput.x, 0, playerInput.z);
+                    StartCoroutine(MoveHalfSecondCooldown());
+                    //blockAni.SetBool("moving", true);
+                }
             }
             //blockAni.SetBool("moving", false);
         }
 
         if (turnInput.IsPressed())
         {
-            if (waited == true)
+            if (turnWaited == true)
             {
                 transform.Rotate(0, 90, 0);
-                StartCoroutine(OneSecondCooldown());
-                waited = false;
+                StartCoroutine(TurnOneSecondCooldown());
+                turnWaited = false;
             }
         }
 
@@ -91,9 +98,22 @@ public class BlockyMovement : MonoBehaviour
         movePoint.position = initPosMovePoint;
     }
 
-    IEnumerator OneSecondCooldown()
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("Untagged"))
+        {
+            movePoint.position -= playerInput;
+        }
+    }
+
+    IEnumerator TurnOneSecondCooldown()
     {
         yield return new WaitForSeconds(1.0f);
-        waited = true;
+        turnWaited = true;
+    }
+    IEnumerator MoveHalfSecondCooldown()
+    {
+        yield return new WaitForSeconds(.5f);
+        moveWaited = true;
     }
 }

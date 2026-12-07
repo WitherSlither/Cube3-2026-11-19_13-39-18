@@ -5,7 +5,7 @@ public class Collisions : MonoBehaviour
 
     private Renderer renderer;
 
-    private int triggersPushed;
+    public bool triggerPushed = false;
 
     public Material newMat;
     public Material defMat;
@@ -21,9 +21,9 @@ public class Collisions : MonoBehaviour
         
     }
 
-    int GetTriggersPushed()
+    bool GetTriggersPushed()
     {
-        return triggersPushed;
+        return triggerPushed;
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -31,7 +31,7 @@ public class Collisions : MonoBehaviour
         if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly"))
         {
             renderer.material = newMat;
-            triggersPushed++;
+            triggerPushed = true;
         }
         
     }
