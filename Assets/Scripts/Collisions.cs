@@ -28,7 +28,7 @@ public class Collisions : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly"))
+        if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
         {
             renderer.material = newMat;
             triggerPushed = true;

@@ -6,6 +6,12 @@ public class RollyMovement : MonoBehaviour
     [SerializeField] float playerSpeed = 5.0f;
     private InputAction moveInput;
     private InputAction clampInput;
+    private InputAction splitInput;
+
+    public GameObject MiniRollyMaja;
+    public GameObject MiniRollyJenny;
+    private GameObject JennySphere;
+    private GameObject MajaSphere;
     private Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -13,6 +19,7 @@ public class RollyMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         moveInput = InputSystem.actions.FindAction("SphereMove");
         clampInput = InputSystem.actions.FindAction("ClampSpeed");
+        splitInput = InputSystem.actions.FindAction("RollySplit");
     }
 
     // Update is called once per frame
@@ -34,5 +41,14 @@ public class RollyMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector3(0, -10 ,0);
         }
+
+
+        if (splitInput.IsPressed())
+        {
+            MajaSphere = Instantiate(MiniRollyMaja, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z - 1), transform.rotation);
+            JennySphere = Instantiate(MiniRollyJenny, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z + 1), transform.rotation);
+            Destroy(gameObject);
+        }
+
     }
 }

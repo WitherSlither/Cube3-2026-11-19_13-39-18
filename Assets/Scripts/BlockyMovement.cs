@@ -76,8 +76,8 @@ public class BlockyMovement : MonoBehaviour
         {
             if (cubesInWorld == false)
             {
-                JohnnyBlock = Instantiate(Minicube, new Vector3(transform.position.x + 1, transform.position.y + 1, transform.position.z + 1), Quaternion.identity);
-                RobertBlock = Instantiate(Minicube, new Vector3(transform.position.x + 1, transform.position.y + 1, transform.position.z - 1), Quaternion.identity);
+                JohnnyBlock = Instantiate(Minicube, new Vector3(transform.position.x + 1, transform.position.y + 1, transform.position.z - 1), transform.rotation);
+                RobertBlock = Instantiate(Minicube, new Vector3(transform.position.x + 1, transform.position.y + 1, transform.position.z + 1), transform.rotation);
                 cubesInWorld = true;
             }
         }
