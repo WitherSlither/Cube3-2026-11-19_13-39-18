@@ -18,13 +18,12 @@ public class RollySwitch : MonoBehaviour
     [SerializeField] GameObject Rolly;
 
     private GameObject Jenny;
-    [SerializeField] GameObject Maja;
+    private GameObject Maja;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         switchInput = InputSystem.actions.FindAction("MiniSwitch");
         absorbInput = InputSystem.actions.FindAction("RollyAbsorb");
-        Maja.GetComponent<MiniRollyMove>().currentSphere = true;
     }
 
     // Update is called once per frame
@@ -42,11 +41,12 @@ public class RollySwitch : MonoBehaviour
    
                 currentBall = Maja.GetComponent<Rigidbody>();
                 minisOut = true;
+                currentPos = currentBall.position;
             }
             
         }
 
-        currentPos = currentBall.position;
+        
         
         if (switchInput.IsPressed())
         {
