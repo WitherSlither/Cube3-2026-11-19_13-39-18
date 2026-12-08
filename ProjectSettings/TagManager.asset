@@ -10,6 +10,7 @@ TagManager:
   - Wall
   - Jenny
   - Maja
+  - Face
   layers:
   - Default
   - TransparentFX
