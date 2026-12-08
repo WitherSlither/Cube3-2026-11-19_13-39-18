@@ -10,7 +10,8 @@ public class BlockyMovement : MonoBehaviour
     [SerializeField] bool moveWaited = true;
     [SerializeField] bool cubesInWorld = false;
 
-    private Vector3 playerInput;
+
+    public Vector3 playerInput;
 
     private InputAction moveInput;
     private InputAction turnInput;
@@ -92,12 +93,6 @@ public class BlockyMovement : MonoBehaviour
             }
         }
     }
-
-    public void resetCube()
-    {
-        movePoint.position = initPosMovePoint;
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
         if (!collision.gameObject.CompareTag("Untagged"))
