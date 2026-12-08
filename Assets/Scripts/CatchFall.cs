@@ -42,6 +42,6 @@ public class CatchFall : MonoBehaviour
 
     public void checkpointReached(Vector3 pos)
     {
-        checkPoint = pos;
+        checkPoint = new Vector3(pos.x, pos.y + 5, pos.z);
     }
 }

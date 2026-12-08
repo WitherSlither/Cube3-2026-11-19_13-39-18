@@ -105,9 +105,14 @@ public class BlockyMovement : MonoBehaviour
             }
         }
     }
+
     private void OnCollisionEnter(Collision collision)
     {
-        if (!collision.gameObject.CompareTag("Untagged"))
+        if (collision.gameObject.CompareTag("Rolly"))
+        {
+            movePoint.position = transform.position;
+        }
+        else if (!collision.gameObject.CompareTag("Untagged"))
         {
             movePoint.position -= playerInput;
         }

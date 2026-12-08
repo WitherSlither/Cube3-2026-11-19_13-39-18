@@ -40,7 +40,7 @@ public class RollyMovement : MonoBehaviour
         }
 
         if (minisOut == false)
-        { 
+        {
             if (splitInput.IsPressed())
             {
                 MajaSphere = Instantiate(MiniRollyMaja, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z - 1), transform.rotation);
