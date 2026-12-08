@@ -77,9 +77,21 @@ public class BlockyMovement : MonoBehaviour
         {
             if (cubesInWorld == false)
             {
-                JohnnyBlock = Instantiate(Minicube, new Vector3(transform.position.x + 1, transform.position.y + 1, transform.position.z - 1), transform.rotation);
-                RobertBlock = Instantiate(Minicube, new Vector3(transform.position.x + 1, transform.position.y + 1, transform.position.z + 1), transform.rotation);
+                JohnnyBlock = Instantiate(Minicube, Vector3.zero, transform.rotation);
+                RobertBlock = Instantiate(Minicube, Vector3.zero, transform.rotation);
+
+                JohnnyBlock.transform.parent = transform;
+                RobertBlock.transform.parent = transform;
+
+                JohnnyBlock.transform.localPosition = new Vector3(1,0,-1);
+                RobertBlock.transform.localPosition = new Vector3(1,0,1);
+
+                JohnnyBlock.transform.parent = null;
+                RobertBlock.transform.parent = null;
+
+
                 cubesInWorld = true;
+             
             }
         }
 
