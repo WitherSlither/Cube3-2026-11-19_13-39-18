@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6525053731588404036}
   m_Layer: 0
   m_Name: EyeLeft
-  m_TagString: Rolly
+  m_TagString: Face
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -265,6 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniRollyMove
   playerSpeed: 5
+  miniControl: {fileID: 2196781217038700300, guid: 6a86619e30c0b0a478ed5e2f2934e131, type: 3}
   currentSphere: 0
 --- !u!54 &3912034324980850844
 Rigidbody:
@@ -306,7 +307,7 @@ GameObject:
   - component: {fileID: 1422583011847769480}
   m_Layer: 0
   m_Name: EyeRight
-  m_TagString: Rolly
+  m_TagString: Face
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -396,7 +397,7 @@ GameObject:
   - component: {fileID: 5395372230050142040}
   m_Layer: 0
   m_Name: Mouth
-  m_TagString: Rolly
+  m_TagString: Face
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

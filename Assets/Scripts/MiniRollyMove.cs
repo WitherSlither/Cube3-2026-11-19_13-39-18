@@ -6,6 +6,7 @@ public class MiniRollyMove : MonoBehaviour
     [SerializeField] float playerSpeed = 5.0f;
     private InputAction moveInput;
     private InputAction clampInput;
+    [SerializeField] GameObject miniControl;
 
     public bool currentSphere = false;
 
@@ -13,6 +14,7 @@ public class MiniRollyMove : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        miniControl.GetComponent<RollySwitch>().minisOut = true;
         rb = GetComponent<Rigidbody>();
         moveInput = InputSystem.actions.FindAction("SphereMove");
         clampInput = InputSystem.actions.FindAction("ClampSpeed");
@@ -32,7 +34,7 @@ public class MiniRollyMove : MonoBehaviour
             {
                 Vector3 v3 = new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
                 rb.AddForce(v3 * playerSpeed);
-
+                
             }
 
             if (clampInput.IsPressed())
