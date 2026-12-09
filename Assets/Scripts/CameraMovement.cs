@@ -28,6 +28,8 @@ public class CameraMovement : MonoBehaviour
 
     void SetupCamera()
     {
+
+        //this function is from Faktory Studios Youtube tutorial on 2 - 4 player splitscreen, adapted to fit my game :D
         if (gameObject.name == "bCam")
         {
             cam.rect = new Rect(0, 0, 0.5f, 1);

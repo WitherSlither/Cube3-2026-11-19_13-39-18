@@ -1,0 +1,62 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class InputHandler : MonoBehaviour
+{
+
+    private BlockyMovement Blocky;
+    private RollyMovement Rolly;
+    private IControllable myCharacter;
+    private PlayerInput  playerInput;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        Blocky = GameObject.Find("CubeEmpty").GetComponent<BlockyMovement>();
+        Rolly = GameObject.Find("SphereEmpty").GetComponent<RollyMovement>();
+        playerInput = GetComponent<PlayerInput>();
+        var Sphere = FindAnyObjectByType<RollyMovement>();
+        var Cube = FindAnyObjectByType<BlockyMovement>();
+
+        var index = playerInput.playerIndex;
+        if(index < 1)
+        {
+            myCharacter = Blocky;
+        }
+        else
+        {
+            myCharacter = Rolly;
+        }
+
+    }
+
+    void OnMove(InputValue value)
+    {
+        Vector2 inputDirection = value.Get<Vector2>();
+        myCharacter.SetInputVector(inputDirection);
+    }
+    void OnLeftOne()
+    {
+        myCharacter.SetLeftOneButton();
+    }
+    void OnRightOne(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            myCharacter.SetRightOneButton(true);
+            Debug.Log("Right one pressed");
+        }
+        else
+        {
+            myCharacter.SetRightOneButton(false);
+        }
+    }
+        void OnLeftTwo()
+    {
+        myCharacter.SetLeftTwoButton();
+    }
+
+    void OnRightTwo()
+    {
+        myCharacter.SetRightTwoButton();
+    }
+}

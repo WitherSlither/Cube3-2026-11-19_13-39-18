@@ -1242,6 +1242,82 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6c6c947ce9b2f347b117bec80b89815, type: 3}
+--- !u!1 &183821164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183821166}
+  - component: {fileID: 183821165}
+  m_Layer: 0
+  m_Name: PlayerInputManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &183821165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183821164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621567455fd1c4ceb811cc8a00b6a1a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInputManager
+  m_NotificationBehavior: 0
+  m_MaxPlayerCount: 2
+  m_AllowJoining: 1
+  m_JoinBehavior: 0
+  m_PlayerJoinedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_PlayerLeftEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_JoinAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: 
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: d27b4312-1d67-4905-b8e1-a0a1a609e47a
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  m_PlayerPrefab: {fileID: 94773270337540529, guid: 87426b7d9c5c8d54b9bb88ae3748889e, type: 3}
+  m_SplitScreen: 0
+  m_MaintainAspectRatioInSplitScreen: 0
+  m_FixedNumberOfSplitScreens: -1
+  m_SplitScreenRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!4 &183821166
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183821164}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3, y: 2.1, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &184479127
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10812,6 +10888,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MiniRollySwitcher
       objectReference: {fileID: 0}
+    - target: {fileID: 5339849936797412505, guid: 6a86619e30c0b0a478ed5e2f2934e131, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 1310397669}
     - target: {fileID: 5727714588004925514, guid: 6a86619e30c0b0a478ed5e2f2934e131, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.21407
@@ -10921,6 +11001,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SphereEmpty
       objectReference: {fileID: 0}
+    - target: {fileID: 6511726914726155536, guid: 97bf3c7c2518e6640b0d5a774b571fd6, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7343077588783585581, guid: 97bf3c7c2518e6640b0d5a774b571fd6, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.7
@@ -10953,3 +11037,4 @@ SceneRoots:
   - {fileID: 703427940}
   - {fileID: 1495905104}
   - {fileID: 1310397666}
+  - {fileID: 183821166}

@@ -3,7 +3,23 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class BlockyMovement : MonoBehaviour
+public interface IControllable
+{
+    public void SetInputVector(Vector2 direction);
+    //public void SetLookVector(Vector2 direction);
+    public void SetLeftOneButton();
+    public void SetRightOneButton(bool pressed);
+    public void SetLeftTwoButton();
+    public void SetRightTwoButton();
+
+    
+    //public void SetWestButton();
+   // public void SetEastButton();
+    //public void SetNorthButton();
+    
+}
+
+public class BlockyMovement : MonoBehaviour, IControllable
 {
     [SerializeField] float playerSpeed = 5.0f;
     [SerializeField] bool turnWaited = true;
@@ -12,6 +28,7 @@ public class BlockyMovement : MonoBehaviour
 
 
     public Vector3 playerInput;
+    private int playerIndex = 0;
 
     private InputAction moveInput;
     private InputAction turnInput;
@@ -25,6 +42,43 @@ public class BlockyMovement : MonoBehaviour
     private GameObject RobertBlock;
     public Transform movePoint;
     private Vector3 initPosMovePoint;
+    private Vector2 inputDirection;
+
+    private bool leftOnePressed = false;
+    private bool rightOnePressed = false;
+    private bool leftTwoPressed = false;
+    private bool rightTwoPressed = false;
+
+    public void SetInputVector(Vector2 direction)
+    {
+        inputDirection = direction;
+    }
+    public void SetLookVector(Vector2 direction)
+    {
+       // inputDirection = direction;
+    }
+
+    public void SetLeftOneButton()
+    {
+        leftOnePressed = true;
+    }
+    public void SetRightOneButton(bool pressed)
+    {
+        if (pressed)
+        {
+            rightOnePressed = true;
+        }
+        
+    }
+    public void SetLeftTwoButton()
+    {
+        leftTwoPressed = true;
+    }
+    public void SetRightTwoButton()
+    {
+        rightTwoPressed = true;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,12 +103,13 @@ public class BlockyMovement : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, movePoint.position, playerSpeed * Time.deltaTime);
         if (Vector3.Distance(transform.position, movePoint.position) <= 0.5f)
         {
-            if (moveInput.IsPressed())
+            //if (moveInput.IsPressed())
+            if(inputDirection.magnitude > 0)
             {
                 if (moveWaited == true)
                 {
                     moveWaited = false;
-                    playerInput = new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
+                    playerInput = new Vector3(inputDirection.x, 0.0f, inputDirection.y); // new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
                     movePoint.position += new Vector3(playerInput.x, 0, playerInput.z);
                     StartCoroutine(MoveHalfSecondCooldown());
                     //blockAni.SetBool("moving", true);
@@ -63,7 +118,7 @@ public class BlockyMovement : MonoBehaviour
             //blockAni.SetBool("moving", false);
         }
 
-        if (turnInput.IsPressed())
+        if (leftOnePressed)
         {
             if (turnWaited == true)
             {
@@ -71,9 +126,20 @@ public class BlockyMovement : MonoBehaviour
                 StartCoroutine(TurnOneSecondCooldown());
                 turnWaited = false;
             }
+            leftOnePressed = false;
         }
 
-        if (spawnInput.IsPressed())
+        if (rightOnePressed)
+        {
+            if (turnWaited == true)
+            {
+                transform.Rotate(0, -90, 0);
+                StartCoroutine(TurnOneSecondCooldown());
+                turnWaited = false;
+            }
+            rightOnePressed = false;
+        }
+        if (leftTwoPressed)//(spawnInput.IsPressed())
         {
             if (cubesInWorld == false)
             {
@@ -91,17 +157,19 @@ public class BlockyMovement : MonoBehaviour
 
 
                 cubesInWorld = true;
+                leftTwoPressed = false;
              
             }
         }
 
-        if (recallInput.IsPressed())
+        if (rightTwoPressed)
         {
             if (cubesInWorld == true)
             {
                 Destroy(JohnnyBlock);
                 Destroy(RobertBlock);
                 cubesInWorld= false;
+                rightTwoPressed = false;
             }
         }
     }
@@ -128,4 +196,10 @@ public class BlockyMovement : MonoBehaviour
         yield return new WaitForSeconds(.5f);
         moveWaited = true;
     }
+
+    public int GetPlayerIndex()
+    {
+        return playerIndex;
+    }
+
 }
