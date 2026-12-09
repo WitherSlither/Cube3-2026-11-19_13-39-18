@@ -1,14 +1,21 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Camera))]
 public class CameraMovement : MonoBehaviour
 {
-
     private Camera cam;
+    [SerializeField] GameObject Player;
+    [SerializeField] GameObject MiniControl;
+    private InputAction switchInput;
+    private bool waited = true;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        switchInput = InputSystem.actions.FindAction("MiniSwitch");
         cam = GetComponent<Camera>();
         SetupCamera();
         
@@ -32,6 +39,34 @@ public class CameraMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (waited)
+        {
+            if (switchInput.IsPressed())
+            {
+                if (!Player.CompareTag("Blocky"))
+                {
+                    Player = null;
+                    waited = false;
+                    StartCoroutine(WaitForCooldown());
+                }
+            }
+        }
+
+        if (Player != null)
+        {
+            transform.position = new Vector3(Player.transform.position.x, Player.transform.position.y + 2, Player.transform.position.z - 3);
+        }
+        else
+        {
+            Player = MiniControl.GetComponent<RollySwitch>().currentBall;
+       
+        }
+
+    }
+
+    IEnumerator WaitForCooldown()
+    {
+        yield return new WaitForSeconds(1);
+        waited = true;
     }
 }

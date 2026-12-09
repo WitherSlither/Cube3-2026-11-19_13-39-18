@@ -34,14 +34,19 @@ public class CatchFall : MonoBehaviour
             }
             
             rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.rotation = Quaternion.identity;
+            
+            var bm = gameObject.GetComponent<BlockyMovement>();
+            if (bm != null)
+            {
+                rb.angularVelocity = Vector3.zero;
+                rb.rotation = Quaternion.identity;
+            }
             
         }
     }
 
     public void checkpointReached(Vector3 pos)
     {
-        checkPoint = new Vector3(pos.x, pos.y + 5, pos.z);
+        checkPoint = new Vector3(pos.x, pos.y + 20, pos.z);
     }
 }

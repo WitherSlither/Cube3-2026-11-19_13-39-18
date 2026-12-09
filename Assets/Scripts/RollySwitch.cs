@@ -12,7 +12,7 @@ public class RollySwitch : MonoBehaviour
     private bool found = false;
     private bool waited = true;
 
-    private Rigidbody currentBall;
+    public GameObject currentBall;
     private Vector3 currentPos;
 
     [SerializeField] GameObject Rolly;
@@ -39,9 +39,9 @@ public class RollySwitch : MonoBehaviour
                 found = true;
                 Maja.GetComponent<MiniRollyMove>().currentSphere = true;
    
-                currentBall = Maja.GetComponent<Rigidbody>();
+                currentBall = Maja;
                 minisOut = true;
-                currentPos = currentBall.position;
+                currentPos = currentBall.transform.position;
             }
             
         }
@@ -57,14 +57,16 @@ public class RollySwitch : MonoBehaviour
                     Maja.GetComponent<MiniRollyMove>().currentSphere = false;
                     Maja.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
                     Jenny.GetComponent<MiniRollyMove>().currentSphere = true;
-                    currentPos = Jenny.GetComponent<Rigidbody>().position;
+                    currentBall = Jenny;
+                    currentPos = currentBall.transform.position;
                 }
                 else
                 {
                     Maja.GetComponent<MiniRollyMove>().currentSphere = true;
                     Jenny.GetComponent<MiniRollyMove>().currentSphere = false;
                     Jenny.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
-                    currentPos = Maja.GetComponent<Rigidbody>().position;
+                    currentBall = Maja;
+                    currentPos = currentBall.transform.position;
                 }
                 waited = false;
                 StartCoroutine(SwitchCooldown());
@@ -77,7 +79,7 @@ public class RollySwitch : MonoBehaviour
             {
                 if ((Maja.GetComponent<Rigidbody>().position.x - Jenny.GetComponent<Rigidbody>().position.x < 1f && Maja.GetComponent<Rigidbody>().position.z - Jenny.GetComponent<Rigidbody>().position.z < 1f) && (Maja.GetComponent<Rigidbody>().position.x - Jenny.GetComponent<Rigidbody>().position.x > -1f && Maja.GetComponent<Rigidbody>().position.z - Jenny.GetComponent<Rigidbody>().position.z > -1f))
                 {
-                    currentPos = currentBall.position;
+                    currentPos = currentBall.transform.position;
                     Instantiate(Rolly, new Vector3(currentPos.x, currentPos.y, currentPos.z), Maja.GetComponent<Rigidbody>().rotation);
                     minisOut = false;
                     found = false;
