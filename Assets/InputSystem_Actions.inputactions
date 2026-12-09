@@ -251,6 +251,17 @@
                 },
                 {
                     "name": "",
+                    "id": "d3906872-0e62-47c3-9e09-98135542425e",
+                    "path": "<DualShockGamepad>/leftStick",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Joystick",
+                    "action": "BlockMove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "07cf9a11-20c0-4423-9c30-99c2c37affdf",
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
@@ -763,7 +774,7 @@
                     "name": "Submit",
                     "type": "Button",
                     "id": "7607c7b6-cd76-4816-beef-bd0341cfe950",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
