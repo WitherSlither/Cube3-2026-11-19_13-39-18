@@ -9,13 +9,18 @@ public class CameraMovement : MonoBehaviour
     private Camera cam;
     [SerializeField] GameObject Player;
     [SerializeField] GameObject MiniControl;
+
     private InputAction switchInput;
+    private InputAction absorbInput;
+
     private bool waited = true;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         switchInput = InputSystem.actions.FindAction("MiniSwitch");
+        absorbInput = InputSystem.actions.FindAction("RollyAbsorb");
         cam = GetComponent<Camera>();
         SetupCamera();
         
@@ -62,6 +67,11 @@ public class CameraMovement : MonoBehaviour
        
         }
 
+    }
+
+    public void ChangeBackToBig(GameObject ball)
+    {
+        Player = ball;
     }
 
     IEnumerator WaitForCooldown()

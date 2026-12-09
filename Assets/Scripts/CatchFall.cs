@@ -18,6 +18,11 @@ public class CatchFall : MonoBehaviour
         if (bm!= null )
             movePoint = bm.movePoint;
 
+        if (gameObject.CompareTag("Jenny") || gameObject.CompareTag("Maja"))
+        {
+            checkPoint.y = transform.position.y + 20;
+        }
+
 
     }
 

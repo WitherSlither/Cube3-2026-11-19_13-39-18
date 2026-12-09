@@ -16,6 +16,7 @@ public class RollySwitch : MonoBehaviour
     private Vector3 currentPos;
 
     [SerializeField] GameObject Rolly;
+    [SerializeField] Camera cam;
 
     private GameObject Jenny;
     private GameObject Maja;
@@ -80,11 +81,13 @@ public class RollySwitch : MonoBehaviour
                 if ((Maja.GetComponent<Rigidbody>().position.x - Jenny.GetComponent<Rigidbody>().position.x < 1f && Maja.GetComponent<Rigidbody>().position.z - Jenny.GetComponent<Rigidbody>().position.z < 1f) && (Maja.GetComponent<Rigidbody>().position.x - Jenny.GetComponent<Rigidbody>().position.x > -1f && Maja.GetComponent<Rigidbody>().position.z - Jenny.GetComponent<Rigidbody>().position.z > -1f))
                 {
                     currentPos = currentBall.transform.position;
-                    Instantiate(Rolly, new Vector3(currentPos.x, currentPos.y, currentPos.z), Maja.GetComponent<Rigidbody>().rotation);
+                    GameObject newRolly = Instantiate(Rolly, new Vector3(currentPos.x, currentPos.y, currentPos.z), Maja.GetComponent<Rigidbody>().rotation);
+                    
                     minisOut = false;
                     found = false;
                     Destroy(Maja);
                     Destroy(Jenny);
+                    cam.GetComponent<CameraMovement>().ChangeBackToBig(newRolly);
                     
                 }
                 
