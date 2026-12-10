@@ -14,9 +14,7 @@ public class MiniRollyMove : MonoBehaviour, IControllable
     private Rigidbody rb;
 
     private Vector2 inputDirection;
-    private bool leftOnePressed = false;
     private bool rightOnePressed = false;
-    private bool rightTwoPressed = false;
 
 
     public void SetInputVector(Vector2 direction)
@@ -25,7 +23,8 @@ public class MiniRollyMove : MonoBehaviour, IControllable
     }
     public void SetLeftOneButton()
     {
-        leftOnePressed = true;//miniControl.GetComponent<RollySwitch>().SwitchBall();
+        var temp = GameObject.Find("MiniRollySwitcher");
+        temp.GetComponent<RollySwitch>().SwitchBalls();
     }
     public void SetRightOneButton(bool pressed)
     {
@@ -45,7 +44,8 @@ public class MiniRollyMove : MonoBehaviour, IControllable
     }
     public void SetRightTwoButton()
     {
-        rightTwoPressed = true;
+        var temp = GameObject.Find("MiniRollySwitcher");
+        temp.GetComponent<RollySwitch>().JoinBalls();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -59,18 +59,7 @@ public class MiniRollyMove : MonoBehaviour, IControllable
     // Update is called once per frame
     void Update()
     {
-       if (leftOnePressed)
-        { 
-            miniControl.GetComponent<RollySwitch>().SwitchBalls();
-            leftOnePressed=false;
-        }
-
-        if (rightTwoPressed)
-        {
-            Debug.Log(miniControl.GetComponent<RollySwitch>().Maja);
-            miniControl.GetComponent<RollySwitch>().JoinBalls();
-            rightTwoPressed=false;
-        }
+      
     }
 
     private void FixedUpdate()

@@ -20,12 +20,10 @@ public class RollySwitch : MonoBehaviour
 
     public GameObject Jenny;
     public GameObject Maja;
+    public GameObject InputControl;
 
 
-    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-
- 
     void Start()
     {
         switchInput = InputSystem.actions.FindAction("MiniSwitch");
@@ -51,6 +49,7 @@ public class RollySwitch : MonoBehaviour
             }
             
         }
+
     }
     
     IEnumerator SwitchCooldown()
@@ -70,6 +69,7 @@ public class RollySwitch : MonoBehaviour
                     Jenny.GetComponent<MiniRollyMove>().currentSphere = true;
                     currentBall = Jenny;
                     currentPos = currentBall.transform.position;
+                    InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
             }
             else
             {
@@ -78,6 +78,7 @@ public class RollySwitch : MonoBehaviour
                     Jenny.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
                     currentBall = Maja;
                     currentPos = currentBall.transform.position;
+                    InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
             }
             waited = false;
             StartCoroutine(SwitchCooldown());

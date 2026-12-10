@@ -6,7 +6,9 @@ public class InputHandler : MonoBehaviour
     private MiniRollyMove Mini;
     private BlockyMovement Blocky;
     private RollyMovement Rolly;
+
     public GameObject EmptySphere;
+    public GameObject RollySwitcher;
     private IControllable myCharacter;
     private PlayerInput  playerInput;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,6 +22,7 @@ public class InputHandler : MonoBehaviour
         var Cube = FindAnyObjectByType<BlockyMovement>();
 
         var index = playerInput.playerIndex;
+        
         if(index < 1)
         {
             myCharacter = Blocky;
@@ -28,6 +31,7 @@ public class InputHandler : MonoBehaviour
         {
             myCharacter = Rolly;
             EmptySphere = GameObject.Find("SphereEmpty");
+            RollySwitcher = GameObject.Find("MiniRollySwitcher");
         }
 
     }
@@ -40,6 +44,12 @@ public class InputHandler : MonoBehaviour
             {
                 EmptySphere.GetComponent<RollyMovement>().InputControl = gameObject;
             }
+        }
+        
+        if (RollySwitcher.GetComponent<RollySwitch>().InputControl == null)
+        {
+            RollySwitcher.GetComponent<RollySwitch>().InputControl = gameObject;
+
         }
     }
     void OnMove(InputValue value)
@@ -78,5 +88,10 @@ public class InputHandler : MonoBehaviour
     {
             myCharacter = GameObject.Find("MiniRollyMaja(Clone)").GetComponent<MiniRollyMove>();
         
+    }
+
+    public void SwitchSphere(GameObject currentBall)
+    {
+        myCharacter = currentBall.GetComponent<MiniRollyMove>() ;
     }
 }
