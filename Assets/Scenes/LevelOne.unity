@@ -11005,6 +11005,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6511726914726155536, guid: 97bf3c7c2518e6640b0d5a774b571fd6, type: 3}
+      propertyPath: MiniControl
+      value: 
+      objectReference: {fileID: 1019823741}
     - target: {fileID: 7343077588783585581, guid: 97bf3c7c2518e6640b0d5a774b571fd6, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.7
