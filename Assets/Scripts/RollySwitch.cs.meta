@@ -4,8 +4,11 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
-  - Jenny: {instanceID: 0}
-  - Maja: {instanceID: 0}
+  - currentBall: {instanceID: 0}
+  - Rolly: {instanceID: 0}
+  - cam: {instanceID: 0}
+  - Jenny: {fileID: 8019699820708038759, guid: db812fcab86068b4baa8e6590e97e370, type: 3}
+  - Maja: {fileID: 5150229579945542435, guid: eb22c7465e29b9c4a8b6fc3a51cb60c1, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

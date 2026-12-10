@@ -21,7 +21,8 @@ public class RollyMovement : MonoBehaviour, IControllable
     private bool rightOnePressed = false;
     private bool leftTwoPressed = false;
 
-    [SerializeField] GameObject miniControl;
+    [SerializeField] GameObject MiniControl;
+    public GameObject InputControl;
 
     public void SetInputVector(Vector2 direction)
     {
@@ -62,6 +63,14 @@ public class RollyMovement : MonoBehaviour, IControllable
         splitInput = InputSystem.actions.FindAction("RollySplit");
     }
 
+    private void Update()
+    {
+        if (InputControl = null)
+        {
+            //InputControl = 
+        }
+    }
+
     void FixedUpdate()
     {
         if (inputDirection.magnitude>0)//(moveInput.IsPressed())
@@ -84,9 +93,10 @@ public class RollyMovement : MonoBehaviour, IControllable
             {
                 MajaSphere = Instantiate(MiniRollyMaja, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z - 1), transform.rotation);
                 JennySphere = Instantiate(MiniRollyJenny, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z + 1), transform.rotation);
-                Debug.Log(miniControl.GetComponent<RollySwitch>().minisOut);
-                miniControl.GetComponent<RollySwitch>().minisOut = true;
-                Debug.Log(miniControl.GetComponent<RollySwitch>().minisOut);
+                InputControl.GetComponent<InputHandler>().BecomeMiniSphere();
+                Debug.Log(MiniControl.GetComponent<RollySwitch>().minisOut);
+                MiniControl.GetComponent<RollySwitch>().minisOut = true;
+                Debug.Log(MiniControl.GetComponent<RollySwitch>().minisOut);
                 Destroy(gameObject);
                 leftTwoPressed = false;
             }

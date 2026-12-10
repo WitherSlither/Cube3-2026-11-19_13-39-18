@@ -3,9 +3,10 @@ using UnityEngine.InputSystem;
 
 public class InputHandler : MonoBehaviour
 {
-
+    private MiniRollyMove Mini;
     private BlockyMovement Blocky;
     private RollyMovement Rolly;
+    public GameObject EmptySphere;
     private IControllable myCharacter;
     private PlayerInput  playerInput;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -13,6 +14,7 @@ public class InputHandler : MonoBehaviour
     {
         Blocky = GameObject.Find("CubeEmpty").GetComponent<BlockyMovement>();
         Rolly = GameObject.Find("SphereEmpty").GetComponent<RollyMovement>();
+        
         playerInput = GetComponent<PlayerInput>();
         var Sphere = FindAnyObjectByType<RollyMovement>();
         var Cube = FindAnyObjectByType<BlockyMovement>();
@@ -25,10 +27,21 @@ public class InputHandler : MonoBehaviour
         else
         {
             myCharacter = Rolly;
+            EmptySphere = GameObject.Find("SphereEmpty");
         }
 
     }
 
+    private void Update()
+    {
+        if (EmptySphere != null)
+            {
+            if (EmptySphere.GetComponent<RollyMovement>().InputControl == null)
+            {
+                EmptySphere.GetComponent<RollyMovement>().InputControl = gameObject;
+            }
+        }
+    }
     void OnMove(InputValue value)
     {
         Vector2 inputDirection = value.Get<Vector2>();
@@ -57,6 +70,13 @@ public class InputHandler : MonoBehaviour
 
     void OnRightTwo()
     {
+        Debug.Log("FU");
         myCharacter.SetRightTwoButton();
+    }
+
+    public void BecomeMiniSphere()
+    {
+            myCharacter = GameObject.Find("MiniRollyMaja(Clone)").GetComponent<MiniRollyMove>();
+        
     }
 }

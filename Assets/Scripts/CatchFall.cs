@@ -39,11 +39,11 @@ public class CatchFall : MonoBehaviour
             }
             
             rb.linearVelocity = Vector3.zero;
-            
+            rb.angularVelocity = Vector3.zero;
             var bm = gameObject.GetComponent<BlockyMovement>();
             if (bm != null)
             {
-                rb.angularVelocity = Vector3.zero;
+                
                 rb.rotation = Quaternion.identity;
             }
             
