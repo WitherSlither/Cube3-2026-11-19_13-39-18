@@ -9,7 +9,7 @@ public class RollySwitch : MonoBehaviour
     private InputAction absorbInput;
 
     public bool minisOut = true;
-    private bool found = false;
+    public bool found = false;
     private bool waited = true;
 
     public GameObject currentBall;
@@ -28,6 +28,7 @@ public class RollySwitch : MonoBehaviour
     {
         switchInput = InputSystem.actions.FindAction("MiniSwitch");
         absorbInput = InputSystem.actions.FindAction("RollyAbsorb");
+        found = false;
     }
 
     // Update is called once per frame
@@ -102,6 +103,7 @@ public class RollySwitch : MonoBehaviour
                 Destroy(Maja);
                 Destroy(Jenny);
                 InputControl.GetComponent<InputHandler>().BackToBigSphere();
+                newRolly.GetComponent<RollyMovement>().InputControl = InputControl;
                 cam.GetComponent<CameraMovement>().ChangeBackToBig(newRolly);
             }
         }

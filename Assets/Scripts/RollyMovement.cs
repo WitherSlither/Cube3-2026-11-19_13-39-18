@@ -61,13 +61,14 @@ public class RollyMovement : MonoBehaviour, IControllable
         moveInput = InputSystem.actions.FindAction("SphereMove");
         clampInput = InputSystem.actions.FindAction("ClampSpeed");
         splitInput = InputSystem.actions.FindAction("RollySplit");
+        MiniControl = GameObject.Find("MiniRollySwitcher");
     }
 
     private void Update()
     {
         if (InputControl = null)
         {
-            //InputControl = 
+            InputControl = GameObject.FindAnyObjectByType<InputHandler>().gameObject.GetComponent<InputHandler>().gameObject;
         }
     }
 
@@ -93,9 +94,14 @@ public class RollyMovement : MonoBehaviour, IControllable
             {
                 MajaSphere = Instantiate(MiniRollyMaja, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z - 1), transform.rotation);
                 JennySphere = Instantiate(MiniRollyJenny, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z + 1), transform.rotation);
+                if (InputControl == null)
+                {
+                    InputControl = GameObject.FindAnyObjectByType<InputHandler>().gameObject;
+                }
                 InputControl.GetComponent<InputHandler>().BecomeMiniSphere();
                 Debug.Log(MiniControl.GetComponent<RollySwitch>().minisOut);
                 MiniControl.GetComponent<RollySwitch>().minisOut = true;
+                MiniControl.GetComponent<RollySwitch>().found = false;
                 Debug.Log(MiniControl.GetComponent<RollySwitch>().minisOut);
                 Destroy(gameObject);
                 leftTwoPressed = false;
@@ -106,5 +112,10 @@ public class RollyMovement : MonoBehaviour, IControllable
     public int GetPlayerIndex()
     {
         return playerIndex;
+    }
+
+    public void SetControl(GameObject obj)
+    {
+        InputControl = obj;
     }
 }

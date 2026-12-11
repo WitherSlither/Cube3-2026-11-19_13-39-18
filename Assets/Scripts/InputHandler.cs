@@ -102,6 +102,6 @@ public class InputHandler : MonoBehaviour
     {
         myCharacter = GameObject.Find("SphereEmpty(Clone)").GetComponent<RollyMovement>();
         EmptySphere = GameObject.Find("SphereEmpty(Clone)");
-        EmptySphere.GetComponent<RollyMovement>().InputControl = gameObject;
+        EmptySphere.GetComponent<RollyMovement>().SetControl(gameObject);
     }
 }
