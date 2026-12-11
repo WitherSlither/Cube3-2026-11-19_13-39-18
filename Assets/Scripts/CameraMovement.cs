@@ -76,6 +76,11 @@ public class CameraMovement : MonoBehaviour
         Player = ball;
     }
 
+    public void BallSwitch(GameObject ball)
+    {
+        Player = ball;
+    }
+
     IEnumerator WaitForCooldown()
     {
         yield return new WaitForSeconds(1);

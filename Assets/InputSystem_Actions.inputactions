@@ -891,7 +891,7 @@
                 {
                     "name": "",
                     "id": "532401da-a7f3-413c-97da-c16af59e1f51",
-                    "path": "<DualShockGamepad>/rightStickPress",
+                    "path": "<DualShockGamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

@@ -345,7 +345,8 @@ MonoBehaviour:
   playerSpeed: 5
   MiniRollyMaja: {fileID: 5150229579945542435, guid: eb22c7465e29b9c4a8b6fc3a51cb60c1, type: 3}
   MiniRollyJenny: {fileID: 8019699820708038759, guid: db812fcab86068b4baa8e6590e97e370, type: 3}
-  miniControl: {fileID: 2196781217038700300, guid: 6a86619e30c0b0a478ed5e2f2934e131, type: 3}
+  MiniControl: {fileID: 0}
+  InputControl: {fileID: 94773270337540529, guid: 87426b7d9c5c8d54b9bb88ae3748889e, type: 3}
 --- !u!114 &2886158277027822568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -358,6 +359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71fbbb42aa0b5146a9078ccaf9e91ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatchFall
+  checkPoint: {x: 0, y: 0, z: 0}
 --- !u!54 &8886881883240952659
 Rigidbody:
   m_ObjectHideFlags: 0

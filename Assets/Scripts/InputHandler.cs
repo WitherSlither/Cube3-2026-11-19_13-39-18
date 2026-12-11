@@ -45,11 +45,14 @@ public class InputHandler : MonoBehaviour
                 EmptySphere.GetComponent<RollyMovement>().InputControl = gameObject;
             }
         }
-        
-        if (RollySwitcher.GetComponent<RollySwitch>().InputControl == null)
-        {
-            RollySwitcher.GetComponent<RollySwitch>().InputControl = gameObject;
 
+        if (RollySwitcher != null)
+        {
+            if (RollySwitcher.GetComponent<RollySwitch>().InputControl == null)
+            {
+                RollySwitcher.GetComponent<RollySwitch>().InputControl = gameObject;
+
+            }
         }
     }
     void OnMove(InputValue value)
@@ -93,5 +96,12 @@ public class InputHandler : MonoBehaviour
     public void SwitchSphere(GameObject currentBall)
     {
         myCharacter = currentBall.GetComponent<MiniRollyMove>() ;
+    }
+
+    public void BackToBigSphere()
+    {
+        myCharacter = GameObject.Find("SphereEmpty(Clone)").GetComponent<RollyMovement>();
+        EmptySphere = GameObject.Find("SphereEmpty(Clone)");
+        EmptySphere.GetComponent<RollyMovement>().InputControl = gameObject;
     }
 }

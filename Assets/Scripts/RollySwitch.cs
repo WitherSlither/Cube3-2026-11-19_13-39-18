@@ -70,6 +70,7 @@ public class RollySwitch : MonoBehaviour
                     currentBall = Jenny;
                     currentPos = currentBall.transform.position;
                     InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
+                cam.GetComponent<CameraMovement>().BallSwitch(currentBall);
             }
             else
             {
@@ -79,6 +80,8 @@ public class RollySwitch : MonoBehaviour
                     currentBall = Maja;
                     currentPos = currentBall.transform.position;
                     InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
+                cam.GetComponent<CameraMovement>().BallSwitch(currentBall);
+
             }
             waited = false;
             StartCoroutine(SwitchCooldown());
@@ -98,6 +101,7 @@ public class RollySwitch : MonoBehaviour
                 found = false;
                 Destroy(Maja);
                 Destroy(Jenny);
+                InputControl.GetComponent<InputHandler>().BackToBigSphere();
                 cam.GetComponent<CameraMovement>().ChangeBackToBig(newRolly);
             }
         }
