@@ -166,9 +166,10 @@ public class BlockyMovement : MonoBehaviour, IControllable
         {
             if (cubesInWorld == true)
             {
+                cubesInWorld= false;
                 Destroy(JohnnyBlock);
                 Destroy(RobertBlock);
-                cubesInWorld= false;
+                
                 rightTwoPressed = false;
             }
         }
