@@ -22,6 +22,10 @@ public class RollySwitch : MonoBehaviour
     public GameObject Maja;
     public GameObject InputControl;
 
+    private AudioSource source;
+    public AudioClip pop;
+    public AudioClip change;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,6 +33,7 @@ public class RollySwitch : MonoBehaviour
         switchInput = InputSystem.actions.FindAction("MiniSwitch");
         absorbInput = InputSystem.actions.FindAction("RollyAbsorb");
         found = false;
+        source = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -43,7 +48,8 @@ public class RollySwitch : MonoBehaviour
             {
                 found = true;
                 Maja.GetComponent<MiniRollyMove>().currentSphere = true;
-   
+                source.PlayOneShot(pop, 1.0f);
+
                 currentBall = Maja;
                 minisOut = true;
                 currentPos = currentBall.transform.position;
@@ -72,6 +78,7 @@ public class RollySwitch : MonoBehaviour
                     currentPos = currentBall.transform.position;
                     InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
                 cam.GetComponent<CameraMovement>().BallSwitch(currentBall);
+                source.PlayOneShot(change, 1.0f);
             }
             else
             {
@@ -82,7 +89,7 @@ public class RollySwitch : MonoBehaviour
                     currentPos = currentBall.transform.position;
                     InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
                 cam.GetComponent<CameraMovement>().BallSwitch(currentBall);
-
+                source.PlayOneShot(change, 1.0f);
             }
             waited = false;
             StartCoroutine(SwitchCooldown());

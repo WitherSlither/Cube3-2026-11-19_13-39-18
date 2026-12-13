@@ -1,3 +1,4 @@
+using UnityEditor.Playables;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -8,6 +9,11 @@ public class CatchFall : MonoBehaviour
     public Vector3 checkPoint;
 
     Transform movePoint;
+
+    private AudioSource source;
+    public AudioClip fall;
+
+    private bool played = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,12 +29,22 @@ public class CatchFall : MonoBehaviour
             checkPoint.y = transform.position.y + 20;
         }
 
+        source = GetComponent<AudioSource>();
 
     }
 
     // Update is called once per frame
     void Update()
     {
+
+        if (rb.transform.position.y < -10)
+        {
+            if (!played)
+            {
+                played = true;
+                source.PlayOneShot(fall, 1.0f);
+            }
+        }
         if (rb.transform.position.y <= -100)
         {
             transform.position = checkPoint;
@@ -46,6 +62,7 @@ public class CatchFall : MonoBehaviour
                 
                 rb.rotation = Quaternion.identity;
             }
+            played = false;
             
         }
     }

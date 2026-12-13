@@ -7,6 +7,8 @@ public class StayCollisions : MonoBehaviour
 
     public bool triggerPushed = false;
 
+    private bool allOn = false;
+
     public Material newMat;
     public Material defMat;
 
@@ -25,19 +27,32 @@ public class StayCollisions : MonoBehaviour
 
     private void OnCollisionStay(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
+        if ((!allOn))
         {
-            renderer.material = newMat;
-            triggerPushed = true;
+            if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
+            {
+                renderer.material = newMat;
+                triggerPushed = true;
+            }
         }
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
+        if (!allOn)
         {
-            renderer.material = defMat;
-            triggerPushed = false;
+            if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
+            {
+                renderer.material = defMat;
+                triggerPushed = false;
+            }
         }
+    }
+
+    public void allTriggered()
+    {
+        allOn = true;
+        triggerPushed = true;
+        defMat = newMat;
     }
 }

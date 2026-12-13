@@ -9,6 +9,8 @@ MonoImporter:
   - cam: {instanceID: 0}
   - Jenny: {fileID: 8019699820708038759, guid: db812fcab86068b4baa8e6590e97e370, type: 3}
   - Maja: {fileID: 5150229579945542435, guid: eb22c7465e29b9c4a8b6fc3a51cb60c1, type: 3}
+  - InputControl: {instanceID: 0}
+  - pop: {fileID: 8300000, guid: 299d70398617df342a1a132f670a095e, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

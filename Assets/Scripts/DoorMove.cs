@@ -37,6 +37,11 @@ public class DoorMove : MonoBehaviour
         {
             if (stayOne.triggerPushed != false && stayTwo.triggerPushed != false && stayThree.triggerPushed != false && stayFour.triggerPushed != false && stayFive.triggerPushed != false)
             {
+                stayOne.allTriggered();
+                stayTwo.allTriggered();
+                stayThree.allTriggered();
+                stayFour.allTriggered();
+                stayFive.allTriggered();
                 if (transform.position.y >= -1)
                 {
                     transform.position = Vector3.MoveTowards(transform.position, new Vector3(transform.position.x, transform.position.y - 2, transform.position.z), 1 * Time.deltaTime);

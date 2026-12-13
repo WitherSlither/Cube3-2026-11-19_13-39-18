@@ -62,6 +62,7 @@ public class RollyMovement : MonoBehaviour, IControllable
         clampInput = InputSystem.actions.FindAction("ClampSpeed");
         splitInput = InputSystem.actions.FindAction("RollySplit");
         MiniControl = GameObject.Find("MiniRollySwitcher");
+        
     }
 
     private void Update()
@@ -94,6 +95,7 @@ public class RollyMovement : MonoBehaviour, IControllable
             {
                 MajaSphere = Instantiate(MiniRollyMaja, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z - 1), transform.rotation);
                 JennySphere = Instantiate(MiniRollyJenny, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z + 1), transform.rotation);
+                
                 if (InputControl == null)
                 {
                     InputControl = GameObject.FindAnyObjectByType<InputHandler>().gameObject;
