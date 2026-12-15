@@ -17,22 +17,19 @@ public class SpawnChanger : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 
     private void OnCollisionEnter(Collision collision)
     {
-        source.PlayOneShot(checkPointSound, .5f);
-        collision.gameObject.GetComponent<CatchFall>().checkpointReached(transform.position);
-        renderer.material = newMat;
+        source.PlayOneShot(checkPointSound, .5f);//play the checkpoint sound
+        collision.gameObject.GetComponent<CatchFall>().checkpointReached(transform.position); //change spawnpoint to the position of this game object
+        renderer.material = newMat; //change material
         StartCoroutine(ResetMaterial());
     }
 
     IEnumerator ResetMaterial()
     {
         yield return new WaitForSeconds(1f);
-        renderer.material = defMat;
+        renderer.material = defMat; //wait one second then change back.
     }
 }

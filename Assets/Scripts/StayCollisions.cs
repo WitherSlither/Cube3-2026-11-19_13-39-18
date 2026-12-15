@@ -8,7 +8,7 @@ public class StayCollisions : MonoBehaviour
     public AudioClip woom;
     public bool triggerPushed = false;
 
-    private bool allOn = false;
+    private bool allOn = false; //this is use to keep them all on if all are triggered at same time
 
     public Material newMat;
     public Material defMat;
@@ -21,23 +21,19 @@ public class StayCollisions : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     private void OnCollisionEnter(Collision collision)
     {
-        source.PlayOneShot(woom, 1.0f);
+        source.PlayOneShot(woom, 1.0f); //plays sound for triggers
     }
 
     private void OnCollisionStay(Collision collision)
     {
-        if ((!allOn))
-        {
+        if ((!allOn)) //if allOn isnt true
+        {//if a player or mini block collides with it
             if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
             {
-                renderer.material = newMat;
+                renderer.material = newMat; //trigger pushed is set to true and change the material 
                 triggerPushed = true;
             }
         }
@@ -45,11 +41,12 @@ public class StayCollisions : MonoBehaviour
 
     private void OnCollisionExit(Collision collision)
     {
-        if (!allOn)
+        if (!allOn) //if allOn isnt true
         {
+            //when the player leaves the collision
             if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
             {
-                renderer.material = defMat;
+                renderer.material = defMat;//reset material and set trigger Pushed to false
                 triggerPushed = false;
             }
         }
@@ -57,7 +54,7 @@ public class StayCollisions : MonoBehaviour
 
     public void allTriggered()
     {
-        allOn = true;
+        allOn = true;//sets all on to true, changes default mat and sets triggerpushed to true
         triggerPushed = true;
         defMat = newMat;
     }

@@ -32,7 +32,7 @@ public class RollySwitch : MonoBehaviour
     {
         switchInput = InputSystem.actions.FindAction("MiniSwitch");
         absorbInput = InputSystem.actions.FindAction("RollyAbsorb");
-        found = false;
+        found = false;//initialise found to false, it used to see if the small balls are out
         source = GetComponent<AudioSource>();
     }
 
@@ -43,16 +43,16 @@ public class RollySwitch : MonoBehaviour
         {
             Maja = GameObject.FindGameObjectWithTag("Maja");
             Jenny = GameObject.FindGameObjectWithTag("Jenny");
-
+            //search for the balls if found = false
             if ( Maja != null )
             {
                 found = true;
                 Maja.GetComponent<MiniRollyMove>().currentSphere = true;
                 source.PlayOneShot(pop, 1.0f);
 
-                currentBall = Maja;
-                minisOut = true;
-                currentPos = currentBall.transform.position;
+                currentBall = Maja;//when the maja ball is found set that ball to the current ball and play the pop sound
+                minisOut = true; //set minis out to true
+                currentPos = currentBall.transform.position;//current position = the pos of currentball
             }
             
         }
@@ -62,26 +62,26 @@ public class RollySwitch : MonoBehaviour
     IEnumerator SwitchCooldown()
     {
         yield return new WaitForSeconds(1);
-        waited = true;
+        waited = true;//one second cooldown for switching
     }
 
     public void SwitchBalls()
     {
-        if (waited == true)
+        if (waited == true)//if  second has passed
         {
-            if (Maja.GetComponent<MiniRollyMove>().currentSphere == true)
+            if (Maja.GetComponent<MiniRollyMove>().currentSphere == true) //if maja is the current ball
             {
-                    Maja.GetComponent<MiniRollyMove>().currentSphere = false;
+                    Maja.GetComponent<MiniRollyMove>().currentSphere = false; //make maja not the current ball
                     Maja.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
-                    Jenny.GetComponent<MiniRollyMove>().currentSphere = true;
-                    currentBall = Jenny;
+                    Jenny.GetComponent<MiniRollyMove>().currentSphere = true;//set jenny to current ball
+                    currentBall = Jenny;//current ball and current Pos = Jenny and jennys pos
                     currentPos = currentBall.transform.position;
-                    InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
-                cam.GetComponent<CameraMovement>().BallSwitch(currentBall);
-                source.PlayOneShot(change, 1.0f);
+                    InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall); //call inputcontrols switchSphere function
+                cam.GetComponent<CameraMovement>().BallSwitch(currentBall); //chnage the camera to Jenny
+                source.PlayOneShot(change, 1.0f); //play the switching sound
             }
             else
-            {
+            { //exactly the same but switching to Jenny instead of Maja
                     Maja.GetComponent<MiniRollyMove>().currentSphere = true;
                     Jenny.GetComponent<MiniRollyMove>().currentSphere = false;
                     Jenny.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
@@ -98,20 +98,20 @@ public class RollySwitch : MonoBehaviour
 
     public void JoinBalls()
     {
-        if (minisOut == true)
+        if (minisOut == true)//if the Minis are out
         {
             if ((Maja.GetComponent<Rigidbody>().position.x - Jenny.GetComponent<Rigidbody>().position.x < 1f && Maja.GetComponent<Rigidbody>().position.z - Jenny.GetComponent<Rigidbody>().position.z < 1f) && (Maja.GetComponent<Rigidbody>().position.x - Jenny.GetComponent<Rigidbody>().position.x > -1f && Maja.GetComponent<Rigidbody>().position.z - Jenny.GetComponent<Rigidbody>().position.z > -1f))
-            {
-                currentPos = currentBall.transform.position;
+            {//if the two mini balls are close together
+                currentPos = currentBall.transform.position; //currentPos = position of the current ball
                 GameObject newRolly = Instantiate(Rolly, new Vector3(currentPos.x, currentPos.y, currentPos.z), Maja.GetComponent<Rigidbody>().rotation);
-
+                //create an instance of the Big Rolly
                 minisOut = false;
                 found = false;
-                Destroy(Maja);
+                Destroy(Maja);//destroy the minis, set minis out to false and found to false
                 Destroy(Jenny);
-                InputControl.GetComponent<InputHandler>().BackToBigSphere();
+                InputControl.GetComponent<InputHandler>().BackToBigSphere(); //inputcontrols back to big sphere function
                 newRolly.GetComponent<RollyMovement>().InputControl = InputControl;
-                cam.GetComponent<CameraMovement>().ChangeBackToBig(newRolly);
+                cam.GetComponent<CameraMovement>().ChangeBackToBig(newRolly); //set camera back to big rolly
             }
         }
     }
