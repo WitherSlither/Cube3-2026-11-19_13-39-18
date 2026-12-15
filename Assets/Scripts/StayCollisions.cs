@@ -4,7 +4,8 @@ public class StayCollisions : MonoBehaviour
 {
 
     private Renderer renderer;
-
+    private AudioSource source;
+    public AudioClip woom;
     public bool triggerPushed = false;
 
     private bool allOn = false;
@@ -15,7 +16,7 @@ public class StayCollisions : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        source = GetComponent<AudioSource>();
         renderer = GetComponent<Renderer>();
     }
 
@@ -23,6 +24,11 @@ public class StayCollisions : MonoBehaviour
     void Update()
     {
         
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        source.PlayOneShot(woom, 1.0f);
     }
 
     private void OnCollisionStay(Collision collision)

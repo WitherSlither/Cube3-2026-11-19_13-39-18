@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEditor.Playables;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -30,6 +31,11 @@ public class CatchFall : MonoBehaviour
         }
 
         source = GetComponent<AudioSource>();
+        if (gameObject.CompareTag("Jenny") || gameObject.CompareTag("Maja") || gameObject.name == "MiniBlocky(Clone)")
+        {
+            source.pitch = 2f;
+            
+        }
 
     }
 
@@ -37,14 +43,20 @@ public class CatchFall : MonoBehaviour
     void Update()
     {
 
-        if (rb.transform.position.y < -10)
+        if (rb.transform.position.y < -10 || rb.transform.position.y >= 20)
         {
             if (!played)
             {
                 played = true;
                 source.PlayOneShot(fall, 1.0f);
+                
             }
         }
+        if (rb.transform.position.y <10 && rb.transform.position.y > -5)
+        {
+            source.Stop();
+        }
+        
         if (rb.transform.position.y <= -100)
         {
             transform.position = checkPoint;

@@ -24,7 +24,7 @@ public class SpawnChanger : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        source.PlayOneShot(checkPointSound, 1.0f);
+        source.PlayOneShot(checkPointSound, .5f);
         collision.gameObject.GetComponent<CatchFall>().checkpointReached(transform.position);
         renderer.material = newMat;
         StartCoroutine(ResetMaterial());

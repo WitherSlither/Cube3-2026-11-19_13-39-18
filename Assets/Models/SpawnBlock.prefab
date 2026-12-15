@@ -58,7 +58,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnChanger
   newMat: {fileID: 2100000, guid: b2754b7b6d3c6ea4fa96fe06a4820c3e, type: 2}
   defMat: {fileID: 2100000, guid: 8897e7a81930d6f448d848ced4f6d255, type: 2}
-  checkPointSound: {fileID: 8300000, guid: e9bf05b989ea73149abe5039aaf01ab0, type: 3}
+  checkPointSound: {fileID: 8300000, guid: aabd2545d253e85409505ae0a7109d3d, type: 3}
 --- !u!23 &8710799109214046279
 MeshRenderer:
   m_ObjectHideFlags: 0
