@@ -47,26 +47,26 @@ public class BlockyMovement : MonoBehaviour, IControllable
     private bool leftOnePressed = false;
     private bool rightOnePressed = false;
     private bool leftTwoPressed = false;
-    private bool rightTwoPressed = false;
+    private bool rightTwoPressed = false;// these change when the corresponding button is pressed
 
     public void SetInputVector(Vector2 direction)
     {
-        inputDirection = direction;
+        inputDirection = direction; //changes the inputdirection to the direction from the device the user inputs from
     }
-    public void SetLookVector(Vector2 direction)
-    {
+    //public void SetLookVector(Vector2 direction)
+    //{
        // inputDirection = direction;
-    }
+    //}
 
     public void SetLeftOneButton()
     {
         leftOnePressed = true;
     }
-    public void SetRightOneButton(bool pressed)
+    public void SetRightOneButton(bool pressed)// this one has a value passes in because "RollyMovement" needs it. this one doesnt so it just does what it normally does.
     {
         if (pressed)
         {
-            rightOnePressed = true;
+            rightOnePressed = true; //sets the variable to true
         }
         
     }
@@ -87,42 +87,36 @@ public class BlockyMovement : MonoBehaviour, IControllable
         //turnInput = InputSystem.actions.FindAction("BlockyTurn");
         //spawnInput = InputSystem.actions.FindAction("CubeSpawn");
         //recallInput = InputSystem.actions.FindAction("CubeRecall");
-        initPosMovePoint = movePoint.position;
-        movePoint.parent = null;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        initPosMovePoint = movePoint.position;//sets the initial movepoint pos to where it is when the game starts
+        movePoint.parent = null;// this is lowkey kinda pointless. it sets the parent of movepoint to null, this is only here because the tutorial i used did it like this. (GamesPlusJames grid movement tut)
     }
 
     void FixedUpdate()
     {
-        movePoint.position = new Vector3(movePoint.position.x, transform.position.y, movePoint.position.z);
-        transform.position = Vector3.MoveTowards(transform.position, movePoint.position, playerSpeed * Time.deltaTime);
-        if (Vector3.Distance(transform.position, movePoint.position) <= 0.5f)
+        movePoint.position = new Vector3(movePoint.position.x, transform.position.y, movePoint.position.z);//this sets movepoint postion to where it is currently with the same y as the game object this scripts on
+        transform.position = Vector3.MoveTowards(transform.position, movePoint.position, playerSpeed * Time.deltaTime); //this moves Blocky towards the movepoint, it looks like he slides over thanks to vector3.moveTowards
+        if (Vector3.Distance(transform.position, movePoint.position) <= 0.5f)//this means the player can only move again if the distance between blocky and the movepoint isnt far away
         {
             //if (moveInput.IsPressed())
-            if(inputDirection.magnitude > 0)
+            if(inputDirection.magnitude > 0) //im not sure what this does, Gaz put this here to help with dual control movement so thank you Gaz :> it looks like it just checking if there is an input or something similar
             {
-                if (moveWaited == true)
+                if (moveWaited == true) //this checks to see if the 1/2 second movement cooldown has passed
                 {
                     moveWaited = false;
-                    playerInput = new Vector3(inputDirection.x, 0.0f, inputDirection.y); // new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
-                    movePoint.position += new Vector3(playerInput.x, 0, playerInput.z);
-                    StartCoroutine(MoveHalfSecondCooldown());
-                    //blockAni.SetBool("moving", true);
+                    playerInput = new Vector3(inputDirection.x, 0.0f, inputDirection.y);//this takes the vector2 player input and converts it to a vector3 // new(moveInput.ReadValue<Vector2>().x, 0.0f, moveInput.ReadValue<Vector2>().y);
+                    movePoint.position += new Vector3(playerInput.x, 0, playerInput.z);// this updates the movepoint position by the input. since the input from a key press is 1. it goes up or down by 1.
+                    StartCoroutine(MoveHalfSecondCooldown()); //this starts the cooldown for moving
+                    //blockAni.SetBool("moving", true); //i couldnt get the animation to look right so i left it out
                 }
             }
             //blockAni.SetBool("moving", false);
         }
 
-        if (leftOnePressed)
+        if (leftOnePressed) //if L1 is pressed
         {
-            if (turnWaited == true)
+            if (turnWaited == true) //makes sure the cooldown has passed
             {
-                transform.Rotate(0, 90, 0);
+                transform.Rotate(0, 90, 0);// rotates blocky by 90 degrees
                 StartCoroutine(TurnOneSecondCooldown());
                 turnWaited = false;
             }
@@ -133,7 +127,7 @@ public class BlockyMovement : MonoBehaviour, IControllable
         {
             if (turnWaited == true)
             {
-                transform.Rotate(0, -90, 0);
+                transform.Rotate(0, -90, 0); //this does exactly the same as the code for L1 but rotates the other way
                 StartCoroutine(TurnOneSecondCooldown());
                 turnWaited = false;
             }
@@ -141,22 +135,22 @@ public class BlockyMovement : MonoBehaviour, IControllable
         }
         if (leftTwoPressed)//(spawnInput.IsPressed())
         {
-            if (cubesInWorld == false)
+            if (cubesInWorld == false) //this checks to see if the minicubes are already in the world
             {
                 JohnnyBlock = Instantiate(Minicube, Vector3.zero, transform.rotation);
-                RobertBlock = Instantiate(Minicube, Vector3.zero, transform.rotation);
+                RobertBlock = Instantiate(Minicube, Vector3.zero, transform.rotation); //if they're not it spawns in the two miniblocks
 
                 JohnnyBlock.transform.parent = transform;
-                RobertBlock.transform.parent = transform;
+                RobertBlock.transform.parent = transform; //it sets their parent to blocky so  they spawn infront of him no matter which way he is facing
 
-                JohnnyBlock.transform.localPosition = new Vector3(1,0,-1);
+                JohnnyBlock.transform.localPosition = new Vector3(1,0,-1); //spawns them in this position relative to blocky instead of real space
                 RobertBlock.transform.localPosition = new Vector3(1,0,1);
 
-                JohnnyBlock.transform.parent = null;
+                JohnnyBlock.transform.parent = null;//makes their parent null
                 RobertBlock.transform.parent = null;
 
 
-                cubesInWorld = true;
+                cubesInWorld = true; //makes it so the script knows they're still spawned and cant spawn more
                 leftTwoPressed = false;
              
             }
@@ -164,10 +158,10 @@ public class BlockyMovement : MonoBehaviour, IControllable
 
         if (rightTwoPressed)
         {
-            if (cubesInWorld == true)
+            if (cubesInWorld == true)//checks if the cubes are in the world
             {
-                cubesInWorld= false;
-                Destroy(JohnnyBlock);
+                cubesInWorld= false;//allows script to know they no longer exist in the world
+                Destroy(JohnnyBlock); //deletes the two miniblocks
                 Destroy(RobertBlock);
                 
                 rightTwoPressed = false;
@@ -179,9 +173,9 @@ public class BlockyMovement : MonoBehaviour, IControllable
     {
         if (collision.gameObject.CompareTag("Rolly"))
         {
-            movePoint.position = transform.position;
+            movePoint.position = transform.position; //if he collides with rolly he will stop going forward
         }
-        else if (!collision.gameObject.CompareTag("Untagged"))
+        else if (!collision.gameObject.CompareTag("Untagged"))//if he collides with something that has no tag, he goes back to where he was before moving.
         {
             movePoint.position -= playerInput;
         }
@@ -190,17 +184,17 @@ public class BlockyMovement : MonoBehaviour, IControllable
     IEnumerator TurnOneSecondCooldown()
     {
         yield return new WaitForSeconds(1.0f);
-        turnWaited = true;
+        turnWaited = true;//waits a second then sets turn waited back to true
     }
     IEnumerator MoveHalfSecondCooldown()
     {
         yield return new WaitForSeconds(.5f);
-        moveWaited = true;
+        moveWaited = true; //same but for movewaited
     }
 
     public int GetPlayerIndex()
     {
-        return playerIndex;
+        return playerIndex; //this allows the input handler to find blockys index
     }
 
 }

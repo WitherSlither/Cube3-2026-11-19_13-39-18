@@ -10,30 +10,26 @@ public class DoorMove : MonoBehaviour
     [SerializeField] StayCollisions stayTwo;
     [SerializeField] StayCollisions stayThree;
     [SerializeField] StayCollisions stayFour;
-    [SerializeField] StayCollisions stayFive;
+    [SerializeField] StayCollisions stayFive;//refernces to the potential blocks the door needs triggered to open
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-     
-    }
 
     // Update is called once per frame
     void Update()
     {
-        if (gameObject.name == "Door1")
+        if (gameObject.name == "Door1")//if this object  is the first door
         {
-            if (triggerOne.triggerPushed == true && triggerTwo.triggerPushed == true)
+            if (triggerOne.triggerPushed == true && triggerTwo.triggerPushed == true)//checks if the related triggers are pushed
             {
-                if (transform.position.y >= -1)
-                {
+                if (transform.position.y >= -1)//if the doors y pos if above -1
+                { //move down
                     transform.position = Vector3.MoveTowards(transform.position, new Vector3(transform.position.x, transform.position.y - 2, transform.position.z), 1 * Time.deltaTime);
 
                 }
             }
         }
-        else if (gameObject.name == "Door2")
+        else if (gameObject.name == "Door2")//if its the second door
         {
             if (stayOne.triggerPushed != false && stayTwo.triggerPushed != false && stayThree.triggerPushed != false && stayFour.triggerPushed != false && stayFive.triggerPushed != false)
             {
@@ -41,9 +37,9 @@ public class DoorMove : MonoBehaviour
                 stayTwo.allTriggered();
                 stayThree.allTriggered();
                 stayFour.allTriggered();
-                stayFive.allTriggered();
+                stayFive.allTriggered(); //if all related triggers are pushed, set them all to stay pushed
                 if (transform.position.y >= -1)
-                {
+                {//move down
                     transform.position = Vector3.MoveTowards(transform.position, new Vector3(transform.position.x, transform.position.y - 2, transform.position.z), 1 * Time.deltaTime);
 
                 }
