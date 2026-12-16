@@ -16,14 +16,17 @@ public class PlatformCollision : MonoBehaviour
         else if  (other.gameObject.CompareTag("Rolly"))
         {
             GameObject.Find("SphereEmpty").transform.parent = platform;
+            GameObject.Find("SphereEmpty").transform.localScale = new Vector3(.6f,.6f,.6f);
         }
         else if (other.gameObject.CompareTag("Jenny"))
         {
             GameObject.Find("MiniRollyJenny 1(Clone)").transform.parent = platform;
+            GameObject.Find("MiniRollyJenny 1(Clone)").transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
         }
         else if (other.gameObject.CompareTag("Maja"))
         {
             GameObject.Find("MiniRollyMaja(Clone)").transform.parent = platform;
+            GameObject.Find("MiniRollyMaja(Clone)").transform.localScale= new Vector3(0.25f, 0.25f, 0.25f);
         }
     }
 
@@ -37,14 +40,17 @@ public class PlatformCollision : MonoBehaviour
         else if (other.gameObject.CompareTag("Rolly"))
         {
             GameObject.Find("SphereEmpty").transform.parent = null;
+            GameObject.Find("SphereEmpty").transform.localScale = Vector3.one;
         }
         else if (other.gameObject.CompareTag("Jenny"))
         {
             GameObject.Find("MiniRollyJenny 1(Clone)").transform.parent = null;
+            GameObject.Find("MiniRollyJenny 1(Clone)").transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
         }
         else if (other.gameObject.CompareTag("Maja"))
         {
             GameObject.Find("MiniRollyMaja(Clone)").transform.parent = null;
+            GameObject.Find("MiniRollyMaja(Clone)").transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
         }
     }
 }
