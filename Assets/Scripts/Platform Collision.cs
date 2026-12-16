@@ -40,7 +40,7 @@ public class PlatformCollision : MonoBehaviour
         else if (other.gameObject.CompareTag("Rolly"))
         {
             GameObject.Find("SphereEmpty").transform.parent = null;
-            GameObject.Find("SphereEmpty").transform.localScale = Vector3.one;
+            GameObject.Find("SphereEmpty").transform.localScale = new Vector3(0.7f,0.7f,0.7f);
         }
         else if (other.gameObject.CompareTag("Jenny"))
         {
