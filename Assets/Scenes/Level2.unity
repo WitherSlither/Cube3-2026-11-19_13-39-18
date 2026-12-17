@@ -2697,6 +2697,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036105407}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1060474274 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7286824430612449197, guid: 8db48e2381bed4c4c82c954210a8a4aa, type: 3}
+  m_PrefabInstance: {fileID: 402302758}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1071398950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3864,6 +3869,7 @@ MonoBehaviour:
   platform: {fileID: 1036105407}
   stayBlockOne: {fileID: 0}
   stayBlockTwo: {fileID: 0}
+  defaultPos: {fileID: 0}
 --- !u!4 &1287327101
 Transform:
   m_ObjectHideFlags: 0
@@ -4027,7 +4033,7 @@ GameObject:
   - component: {fileID: 1353476337}
   - component: {fileID: 1353476336}
   m_Layer: 0
-  m_Name: Moving Platform1 (1)
+  m_Name: Moving Platform2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4048,8 +4054,9 @@ MonoBehaviour:
   pointB: {fileID: 956628635}
   pointA: {fileID: 173806639}
   platform: {fileID: 358475385}
-  stayBlockOne: {fileID: 0}
-  stayBlockTwo: {fileID: 0}
+  stayBlockOne: {fileID: 1060474274}
+  stayBlockTwo: {fileID: 1806921315}
+  defaultPos: {fileID: 1353476337}
 --- !u!4 &1353476337
 Transform:
   m_ObjectHideFlags: 0
@@ -5645,6 +5652,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6c6c947ce9b2f347b117bec80b89815, type: 3}
+--- !u!1 &1806921315 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7286824430612449197, guid: 8db48e2381bed4c4c82c954210a8a4aa, type: 3}
+  m_PrefabInstance: {fileID: 1071398950}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1808814430
 GameObject:
   m_ObjectHideFlags: 0
