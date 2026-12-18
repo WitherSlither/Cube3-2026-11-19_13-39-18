@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
@@ -13,7 +14,16 @@ public class ChangeScene : MonoBehaviour
 
     IEnumerator WaitThree()
     {
-        yield return new WaitForSeconds(3);//wait 3 seconds then load the next scene
-        SceneManager.LoadScene("Level2");
+        if (gameObject.name == "Scene2Finish")
+        {
+            yield return new WaitForSeconds(3f);
+            SceneManager.LoadScene("EndScene");
+        }
+        else
+        {
+            yield return new WaitForSeconds(3);//wait 3 seconds then load the next scene
+            SceneManager.LoadScene("Level2");
+        }
+            
     }
 }
