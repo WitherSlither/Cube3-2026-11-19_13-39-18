@@ -344,7 +344,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatchFall
   checkPoint: {x: 0, y: 0, z: 0}
-  fall: {fileID: 0}
+  fall: {fileID: 8300000, guid: 2caf223c66f72b44fb2cf4f2e2cb9623, type: 3}
 --- !u!114 &2101118866428538796
 MonoBehaviour:
   m_ObjectHideFlags: 0

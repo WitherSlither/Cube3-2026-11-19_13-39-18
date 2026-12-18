@@ -9,6 +9,8 @@ public class SpawnChanger : MonoBehaviour
     public Material newMat;
     public Material defMat;
     public AudioClip checkPointSound;
+    private float minPitch = 1.0f;
+    private float maxPitch = 3.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,6 +23,8 @@ public class SpawnChanger : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        float currentPitch = Random.Range(minPitch, maxPitch);
+        source.pitch = currentPitch;
         source.PlayOneShot(checkPointSound, .5f);//play the checkpoint sound
         collision.gameObject.GetComponent<CatchFall>().checkpointReached(transform.position); //change spawnpoint to the position of this game object
         renderer.material = newMat; //change material

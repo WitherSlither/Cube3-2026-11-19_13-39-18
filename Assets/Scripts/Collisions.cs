@@ -12,6 +12,9 @@ public class Collisions : MonoBehaviour
 
     public Material newMat; //two materials so it can change.
     public Material defMat;
+
+    private float minPitch = 1.0f;
+    private float maxPitch = 3.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,6 +26,8 @@ public class Collisions : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
         { //if this block collides with any of the players
+            float currentPitch = Random.Range(minPitch, maxPitch);
+            source.pitch = currentPitch;
             source.PlayOneShot(woom, 1.0f); //play the audio, change its material, and set its triggerpushed to true;
             renderer.material = newMat;
             triggerPushed = true;

@@ -12,6 +12,8 @@ public class StayCollisions : MonoBehaviour
 
     public Material newMat;
     public Material defMat;
+    private float minPitch = 1.0f;
+    private float maxPitch = 3.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,6 +26,8 @@ public class StayCollisions : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        float currentPitch = Random.Range(minPitch, maxPitch);
+        source.pitch = currentPitch;
         source.PlayOneShot(woom, 1.0f); //plays sound for triggers
     }
 

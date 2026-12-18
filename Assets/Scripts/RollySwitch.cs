@@ -25,6 +25,8 @@ public class RollySwitch : MonoBehaviour
     private AudioSource source;
     public AudioClip pop;
     public AudioClip change;
+    private float minPitch = 1.0f;
+    private float maxPitch = 3.0f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -48,6 +50,8 @@ public class RollySwitch : MonoBehaviour
             {
                 found = true;
                 Maja.GetComponent<MiniRollyMove>().currentSphere = true;
+                float currentPitch = Random.Range(minPitch, maxPitch);
+                source.pitch = currentPitch;
                 source.PlayOneShot(pop, 1.0f);
 
                 currentBall = Maja;//when the maja ball is found set that ball to the current ball and play the pop sound
@@ -69,6 +73,7 @@ public class RollySwitch : MonoBehaviour
     {
         if (waited == true)//if  second has passed
         {
+            
             if (Maja.GetComponent<MiniRollyMove>().currentSphere == true) //if maja is the current ball
             {
                     Maja.GetComponent<MiniRollyMove>().currentSphere = false; //make maja not the current ball
@@ -78,6 +83,8 @@ public class RollySwitch : MonoBehaviour
                     currentPos = currentBall.transform.position;
                     InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall); //call inputcontrols switchSphere function
                 cam.GetComponent<CameraMovement>().BallSwitch(currentBall); //chnage the camera to Jenny
+                float currentPitch = Random.Range(minPitch, maxPitch);
+                source.pitch = currentPitch;
                 source.PlayOneShot(change, 1.0f); //play the switching sound
             }
             else
@@ -89,6 +96,8 @@ public class RollySwitch : MonoBehaviour
                     currentPos = currentBall.transform.position;
                     InputControl.GetComponent<InputHandler>().SwitchSphere(currentBall);
                 cam.GetComponent<CameraMovement>().BallSwitch(currentBall);
+                float currentPitch = Random.Range(minPitch, maxPitch);
+                source.pitch = currentPitch;
                 source.PlayOneShot(change, 1.0f);
             }
             waited = false;

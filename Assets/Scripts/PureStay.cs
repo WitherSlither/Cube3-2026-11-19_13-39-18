@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Assemblies;
 
 public class PureStay : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class PureStay : MonoBehaviour
 
     public Material newMat;
     public Material defMat;
+    private float minPitch = 1.0f;
+    private float maxPitch = 3.0f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -23,6 +26,8 @@ public class PureStay : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Blocky") || collision.gameObject.CompareTag("Rolly") || collision.gameObject.CompareTag("Jenny") || collision.gameObject.CompareTag("Maja"))
         {
+            float currentPitch = Random.Range(minPitch, maxPitch);
+            source.pitch = currentPitch;
             source.PlayOneShot(woom, 1.0f); //plays sound for triggers
             renderer.material = newMat; //trigger pushed is set to true and change the material 
             triggerPushed = true;
