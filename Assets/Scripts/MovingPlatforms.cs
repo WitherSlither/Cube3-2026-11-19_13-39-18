@@ -48,7 +48,7 @@ public class MovingPlatforms : MonoBehaviour
             {
                 targetPos = defaultPos.position;
                 platform.transform.position = Vector3.MoveTowards(platform.transform.position, targetPos, 1 * Time.deltaTime);
-                yield return new WaitForSeconds(delay);
+                yield return null;
             }
            
         }
