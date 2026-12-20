@@ -14,6 +14,7 @@ public class StayCollisions : MonoBehaviour
     public Material defMat;
     private float minPitch = 1.0f;
     private float maxPitch = 3.0f;
+    [SerializeField] GameObject SpeechBox;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,6 +30,11 @@ public class StayCollisions : MonoBehaviour
         float currentPitch = Random.Range(minPitch, maxPitch);
         source.pitch = currentPitch;
         source.PlayOneShot(woom, 1.0f); //plays sound for triggers
+        if (SpeechBox)
+        {
+            SpeechBox.SetActive(true);
+            SpeechBox.GetComponent<PartTwoScripts>().StartDialouge();
+        }
     }
 
     private void OnCollisionStay(Collision collision)
