@@ -7,6 +7,7 @@ public class StayCollisions : MonoBehaviour
     private AudioSource source;
     public AudioClip woom;
     public bool triggerPushed = false;
+    private bool played = false;
 
     private bool allOn = false; //this is use to keep them all on if all are triggered at same time
 
@@ -32,8 +33,12 @@ public class StayCollisions : MonoBehaviour
         source.PlayOneShot(woom, 1.0f); //plays sound for triggers
         if (SpeechBox)
         {
-            SpeechBox.SetActive(true);
-            SpeechBox.GetComponent<PartTwoScripts>().StartDialouge();
+            if (!played)
+            {
+                played = true;
+                SpeechBox.SetActive(true);
+                SpeechBox.GetComponent<PartTwoScripts>().StartDialouge();
+            }
         }
     }
 

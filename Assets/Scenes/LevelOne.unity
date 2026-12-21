@@ -515,6 +515,7 @@ GameObject:
   - component: {fileID: 29166960}
   - component: {fileID: 29166959}
   - component: {fileID: 29166958}
+  - component: {fileID: 29166961}
   m_Layer: 5
   m_Name: DialougeBox
   m_TagString: Untagged
@@ -586,13 +587,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PartTwoScripts
   textComponent: {fileID: 322131753}
   lines:
-  - 'Blocky: That''s quite a few blocks. We cant get on all of them.'
-  - 'Rolly: Well, I can split into multiple balls (L2/Q). So that should help.'
+  - 'Blocky: That''s quite a few blocks. We can''t get on all of them.'
+  - 'Rolly: Well, I can split into multiple balls (L2/Q) and reabsorb them (R2/E).
+    So that should help.'
   - 'Blocky: Okay, good to know. A bit weird you Sphere freaks can do that... Anyway,
-    i can pop two chunks out of me(L2/Q) and move them so we should be able to get
-    them all!'
+    I can pop two chunks out of me(L2/Q) as well as delete them when their out (R2/E)
+    and move them so we should be able to get them all!'
   - 'Rolly: Highly hypocritical aren''t you?'
+  speaker:
+  - Blocky
+  - Rolly
+  - Blocky
+  - Rolly
   speed: 0.05
+  voice: {fileID: 8300000, guid: 4e0f629e3edf21049bd5ea1a406e8ab9, type: 3}
+  voicePyramid: {fileID: 8300000, guid: b7bad98f53c067243a0f279107ac4f48, type: 3}
 --- !u!222 &29166960
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -601,6 +610,103 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 29166956}
   m_CullTransparentMesh: 1
+--- !u!82 &29166961
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29166956}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &31752895
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2037,7 +2143,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -61.371338, w: 0}
+  m_margin: {x: -2.3886719, y: 0, z: -93.14783, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -10510,33 +10616,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialouge
   textComponent: {fileID: 1285396763}
   lines:
-  - '?: Woah, woah, woah, where am i? And who the hell are you??'
-  - '??: Man calm down, I dunno where i am either. AND i dont know who you are'
-  - ?:Im not telling you a who i am. You're a disgusting SPHERE. You have such a
-    lack of edges!
-  - ??:Okay? You're a cube, you're mad pointy and shit. You probably kidnapped me!
-  - '?: What!?!? That''s so stupid, you''re brain must be a Sphere too. I just fell
+  - '?: Woah, woah, woah, where am I? And who the hell are you??'
+  - '??: Man calm down, I dunno where I am either. AND I don''t know who you are.'
+  - '?: I''m not telling you a who I am. You''re a disgusting SPHERE. You have such
+    a lack of edges!'
+  - '??: Okay? You''re a cube, you''re mad pointy and shit. You probably kidnapped
+    me!'
+  - '?: What!?!? That''s so stupid, your brain must be a Sphere too. I just fell
     and noclipped through the floor back at BlockLand and ended up here.'
   - '??: Huh, that''s rolly weird. Same thing happened to me at SphereCity...'
   - '?: "Rolly", really?? you say stuff like that because you''re a sphere? You are
     insufferable.'
-  - 'Rolly: No, it''s not because im a sphere. It''s my name and i think it''s re-
-    wait, ignore that nonono.'
-  - '?: HAHAHA! Okay then Rolly, i will GLADLY ignore you.'
+  - 'Rolly: No, it''s not because I''m a sphere. It''s my name and I think it''s
+    re- wait, ignore that nonono.'
+  - '?: HAHAHA! Okay then Rolly, I will GLADLY ignore you.'
   - 'Ominous voice: SILENCE BOTH OF YOU! I, Lord Pyramidus Triangulus Rightangulus
-    brought you here. You are both wretched shapes and i am here to cleanse you...'
+    brought you here. You are both wretched shapes and I am here to cleanse you...'
   - '?: What a fucking name he''s got right?'
   - 'Rolly: Yeah, that''s real unlucky.'
-  - 'Pyramidus: QUIET!!!! Now, about you''re "cleansing", You two are going to go
-    through these puzzles i made. Or atleast attempt to. '
-  - 'Pyramidus: For i do not think you two can work together or figure out how to.
-    And i want to watch you suffer until you BEG ME to delete you from the game files!'
+  - 'Pyramidus: QUIET!!!! Now, about your "cleansing", you two are going to go through
+    these puzzles I made. Or atleast attempt to. '
+  - 'Pyramidus: For I do not think you two can work together or figure out how to.
+    And I want to watch you suffer until you BEG ME to delete you from the game files!'
   - 'Blocky: Yeah alright dude. Why dont you come out here and Blocky will show you
     how it''s done.'
   - 'Rolly: Blocky huh. Could''ve guessed a name that simple.'
-  - 'Blocky: Aw shit, well whatever. You can know my name, it wont matter.'
-  - 'Rolly: Can we just listen to this guy. i want to go home already.'
-  - 'Pyramidus: Yes, yes. Get on with it. Ill be watching...'
+  - 'Blocky: Aw shit, well whatever. You can know my name, it won''t matter.'
+  - 'Rolly: Can we just listen to this guy. I want to go home already.'
+  - 'Pyramidus: Yes, yes. Get on with it. I''ll be watching...'
   - 'Hints: Hey, so pink blocks just need to be stepped on ONCE and they will ALWAYS
     be active. Red are similar, but all of the red blocks in a group must be pressed
     at the same time and then they will stay active.'

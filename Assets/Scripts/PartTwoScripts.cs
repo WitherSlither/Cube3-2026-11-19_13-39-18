@@ -1,21 +1,31 @@
-using UnityEngine;
-using TMPro;
 using System.Collections;
+using TMPro;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using static Unity.VisualScripting.Member;
 public class PartTwoScripts : MonoBehaviour
 {
     public TextMeshProUGUI textComponent;
     public string[] lines;
+    public string[] speaker;
+    private string currentSpeaker;
     public float speed;
+
+    private float minPitch = 1.0f;
+    private float maxPitch = 2.5f;
 
     private InputAction skipButton;
 
     private int index;
     private bool waited = true;
-    private bool played = false;
+
+    private AudioSource source;
+    public AudioClip voice;
+    public AudioClip voicePyramid;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        source = GetComponent<AudioSource>();
         skipButton = InputSystem.actions.FindAction("Skip");
         textComponent.text = string.Empty;
         gameObject.SetActive(false);
@@ -49,18 +59,11 @@ public class PartTwoScripts : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (played == false)
-        {
-            played = true;
-            StartDialouge();
-            
-        }
-    }
+    
     public void StartDialouge()
     {
         index = 0;
+        currentSpeaker = speaker[index];
         StartCoroutine(TypeLine());
     }
 
@@ -68,6 +71,21 @@ public class PartTwoScripts : MonoBehaviour
     {
         foreach (char c in lines[index].ToCharArray())
         {
+            if (currentSpeaker == "Blocky")
+            {
+                source.pitch = Random.Range(minPitch, maxPitch - 1);
+                source.PlayOneShot(voice, 1.0f);
+            }
+            else if (currentSpeaker == "Rolly")
+            {
+                source.pitch = Random.Range(minPitch + 1, maxPitch);
+                source.PlayOneShot(voice, 1.0f);
+            }
+            else
+            {
+                source.pitch = Random.Range(minPitch, maxPitch - 1);
+                source.PlayOneShot(voicePyramid, 1.0f);
+            }
             textComponent.text += c;
             yield return new WaitForSeconds(speed);
         }
@@ -85,6 +103,7 @@ public class PartTwoScripts : MonoBehaviour
         if (index < lines.Length - 1)
         {
             index++;
+            currentSpeaker = speaker[index];
             textComponent.text = string.Empty;
             StartCoroutine(TypeLine());
         }
