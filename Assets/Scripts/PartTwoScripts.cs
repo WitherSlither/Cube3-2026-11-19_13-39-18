@@ -74,17 +74,17 @@ public class PartTwoScripts : MonoBehaviour
             if (currentSpeaker == "Blocky")
             {
                 source.pitch = Random.Range(minPitch, maxPitch - 1);
-                source.PlayOneShot(voice, 1.0f);
+                source.PlayOneShot(voice, 0.3f);
             }
             else if (currentSpeaker == "Rolly")
             {
                 source.pitch = Random.Range(minPitch + 1, maxPitch);
-                source.PlayOneShot(voice, 1.0f);
+                source.PlayOneShot(voice, 0.3f);
             }
             else
             {
                 source.pitch = Random.Range(minPitch, maxPitch - 1);
-                source.PlayOneShot(voicePyramid, 1.0f);
+                source.PlayOneShot(voicePyramid, 0.3f);
             }
             textComponent.text += c;
             yield return new WaitForSeconds(speed);
