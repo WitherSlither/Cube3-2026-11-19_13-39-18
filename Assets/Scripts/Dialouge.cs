@@ -38,9 +38,9 @@ public class Dialouge : MonoBehaviour
     {
         if (skipButton.IsPressed())
         {
-            if (waited)
+            if (waited)// if the cooldown has passed then 
             {
-                if (textComponent.text == lines[index])
+                if (textComponent.text == lines[index])//get the next line.
                 {
                     waited = false;
                     StartCoroutine(Wait());
@@ -53,7 +53,7 @@ public class Dialouge : MonoBehaviour
                     StopAllCoroutines();
                     waited = false;
                     StartCoroutine(Wait());
-                    textComponent.text = lines[index];
+                    textComponent.text = lines[index];// change the text to currentLines text
                 }
                 
             }
@@ -71,7 +71,7 @@ public class Dialouge : MonoBehaviour
     {
         foreach (char c in lines[index].ToCharArray())
         {
-            if (currentSpeaker == "Blocky")
+            if (currentSpeaker == "Blocky")//change the pitch depending on the speaker.
             {
                 source.pitch = Random.Range(minPitch, maxPitch - 1);
                 source.PlayOneShot(voice, 0.3f);
@@ -95,7 +95,7 @@ public class Dialouge : MonoBehaviour
     IEnumerator Wait()
     {
         yield return new WaitForSeconds(1f);
-        waited = true;
+        waited = true;//waits so the user cant skip right through all the dialogue.
     }
 
     void NextLine()
@@ -103,14 +103,16 @@ public class Dialouge : MonoBehaviour
         if (index < lines.Length - 1)
         {
             index++;
-            currentSpeaker = speaker[index];
+            currentSpeaker = speaker[index];//update the current Speaker.
             textComponent.text = string.Empty;
-            StartCoroutine (TypeLine());
+            StartCoroutine (TypeLine());//type the next line
         }
         else
         {
-            gameObject.SetActive(false);
+            gameObject.SetActive(false); // if theres no more lines set the object activeness to false;
         }
     }
+
+    //the code to actually print out the lines is from BMO Dev youtube tutorial on dialogue boxes.
 
 }

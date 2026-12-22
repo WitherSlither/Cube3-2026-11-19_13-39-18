@@ -31,11 +31,11 @@ public class StayCollisions : MonoBehaviour
         float currentPitch = Random.Range(minPitch, maxPitch);
         source.pitch = currentPitch;
         source.PlayOneShot(woom, 1.0f); //plays sound for triggers
-        if (SpeechBox)
+        if (SpeechBox)//if this stay collision block has a speech box
         {
             if (!played)
             {
-                played = true;
+                played = true; //activate the speech box.
                 SpeechBox.SetActive(true);
                 SpeechBox.GetComponent<PartTwoScripts>().StartDialouge();
             }

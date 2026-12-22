@@ -11,7 +11,7 @@ public class PlatformCollision : MonoBehaviour
         if (other.gameObject.CompareTag("Blocky"))
         {
             GameObject.Find("CubeEmpty").transform.parent = platform;
-            movePoint.parent = platform;
+            movePoint.parent = platform;//when an object collides with the collision box of the platform. make the platform it's parent.
         }
         else if  (other.gameObject.CompareTag("Rolly"))
         {
@@ -35,7 +35,7 @@ public class PlatformCollision : MonoBehaviour
         if (other.gameObject.CompareTag("Blocky"))
         {
             GameObject.Find("CubeEmpty").transform.parent = null;
-            movePoint.parent = null;
+            movePoint.parent = null;//when the object leaves this collision the parent becomes null
         }
         else if (other.gameObject.CompareTag("Rolly"))
         {
