@@ -96,12 +96,12 @@ public class RollyMovement : MonoBehaviour, IControllable
                 //spawn the two minirollys
                 MajaSphere = Instantiate(MiniRollyMaja, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z - 1), transform.rotation);
                 JennySphere = Instantiate(MiniRollyJenny, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z + 1), transform.rotation);
-                
+                MiniControl.GetComponent<RollySwitch>().SetupBalls(MajaSphere, JennySphere);
                 if (InputControl == null)//i guess there was 4 not 3
                 {
                     InputControl = GameObject.FindAnyObjectByType<InputHandler>().gameObject;
                 }
-
+                InputControl = GameObject.FindAnyObjectByType<InputHandler>().gameObject;
                 InputControl.GetComponent<InputHandler>().BecomeMiniSphere();//calls inout controls become mini sphere function when a split happens
                 Debug.Log(MiniControl.GetComponent<RollySwitch>().minisOut);
                 MiniControl.GetComponent<RollySwitch>().minisOut = true;//sets minis out to true

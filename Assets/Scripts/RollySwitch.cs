@@ -43,8 +43,6 @@ public class RollySwitch : MonoBehaviour
     {
         if (found == false)
         {
-            Maja = GameObject.FindGameObjectWithTag("Maja");
-            Jenny = GameObject.FindGameObjectWithTag("Jenny");
             //search for the balls if found = false
             if ( Maja != null )
             {
@@ -105,6 +103,12 @@ public class RollySwitch : MonoBehaviour
         }
     }
 
+    public void SetupBalls(GameObject maja, GameObject jenny)
+    {
+        Maja = maja;
+        Jenny = jenny;
+        
+    }
     public void JoinBalls()
     {
         if (minisOut == true)//if the Minis are out

@@ -12918,6 +12918,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rCam
       objectReference: {fileID: 0}
+    - target: {fileID: 4015632039939841272, guid: 1f6462018a173fe4996bad0bc95e8d94, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4146271419942338440, guid: 1f6462018a173fe4996bad0bc95e8d94, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5
